@@ -14,7 +14,7 @@ function AuthLayout({ title, subtitle, children }: { title: string; subtitle: st
         <div className="hidden gap-7 pt-10 lg:grid">
           <p className="font-display text-[44px] leading-[1.35] font-bold">Lost things.<br />Found connections.</p>
           <p className="max-w-[500px] text-[17px]">A campus that looks out for each other. Report, discover, and reunite with the things that matter.</p>
-          <div className="grid h-[250px] max-w-[500px] place-items-center rounded-xl bg-blue"><img src="/item-bag.svg" alt="" className="size-[240px]" /></div>
+          <div className="grid h-[250px] max-w-[500px] place-items-center rounded-xl bg-blue"><img src="./item-bag.svg" alt="" className="size-[240px]" /></div>
           <p className="font-medium text-gold">Report → Match → Verify → Reunite</p>
         </div>
       </section>

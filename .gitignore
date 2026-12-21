@@ -1,3 +1,7 @@
 node_modules
 dist
 *.local
+
+# Keys and passwords never go to GitHub
+.env
+.env.*

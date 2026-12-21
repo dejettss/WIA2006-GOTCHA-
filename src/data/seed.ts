@@ -25,10 +25,10 @@ export async function buildSeed(): Promise<Db> {
   const FCSIT = 'Faculty of Computer Science & Information Technology'
 
   const USER = [
-    user(1, 'Aina Khairina', 'aina@siswa.um.edu.my', FCSIT),
-    user(2, 'Farah Nadia', 'farah@siswa.um.edu.my', FCSIT),
-    user(3, 'Hafiz Rahman', 'hafiz@siswa.um.edu.my', FCSIT),
-    user(4, 'Daniel Wong', 'daniel@siswa.um.edu.my', 'Faculty of Engineering'),
+    user(1, 'Sutrisno Prasetyo', 'sutrisno@siswa.um.edu.my', FCSIT),
+    user(2, 'Suparto Nugroho', 'suparto@siswa.um.edu.my', FCSIT),
+    user(3, 'Hadi Raharjo', 'hadi@siswa.um.edu.my', FCSIT),
+    user(4, 'Bambang Santoso', 'bambang@siswa.um.edu.my', 'Faculty of Engineering'),
     user(5, 'FCSIT office staff', 'office@um.edu.my', FCSIT, 'STAFF'),
     user(6, 'Main Library staff', 'library@um.edu.my', 'University Library', 'STAFF'),
   ]
@@ -163,9 +163,9 @@ export async function buildSeed(): Promise<Db> {
   db.NOTIFICATION = [
     { notification_id: 1, user_id: 1, ...none, claim_id: 1, notif_type: 'CLAIM', title: 'A happy reunion!', body: 'Your grey hoodie has been marked as returned.', is_read: true, created_at: ago(15) },
     { notification_id: 2, user_id: 1, ...none, match_id: walletMatch.match_id, notif_type: 'MATCH', title: 'A possible match for your brown leather wallet', body: 'A found report at FCSIT looks similar to your lost item.', is_read: false, created_at: ago(1) },
-    { notification_id: 3, user_id: 1, ...none, conversation_id: 1, notif_type: 'MESSAGE', title: 'New message from Farah', body: 'I handed it to the FCSIT general office. Staff can check your details there.', is_read: false, created_at: ago(0, 1) },
-    { notification_id: 4, user_id: 5, ...none, claim_id: 3, notif_type: 'CLAIM', title: 'New claim to review', body: 'Hafiz is claiming the blue steel bottle.', is_read: false, created_at: ago(0) },
-    { notification_id: 5, user_id: 5, ...none, claim_id: 2, notif_type: 'CLAIM', title: 'New claim to review', body: 'Daniel is claiming the black laptop sleeve.', is_read: false, created_at: ago(1) },
+    { notification_id: 3, user_id: 1, ...none, conversation_id: 1, notif_type: 'MESSAGE', title: 'New message from Suparto', body: 'I handed it to the FCSIT general office. Staff can check your details there.', is_read: false, created_at: ago(0, 1) },
+    { notification_id: 4, user_id: 5, ...none, claim_id: 3, notif_type: 'CLAIM', title: 'New claim to review', body: 'Hadi is claiming the blue steel bottle.', is_read: false, created_at: ago(0) },
+    { notification_id: 5, user_id: 5, ...none, claim_id: 2, notif_type: 'CLAIM', title: 'New claim to review', body: 'Bambang is claiming the black laptop sleeve.', is_read: false, created_at: ago(1) },
   ]
   return db
 }

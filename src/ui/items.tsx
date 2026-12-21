@@ -4,7 +4,7 @@ import type { Report } from '../services/reports'
 import { date, dayLabel } from './format'
 import { Pill, type Tone } from './kit'
 
-const FIGMA_PICTURES: Record<string, string> = { Wallet: '/item-wallet.svg', Bag: '/item-bag.svg', 'Water bottle': '/item-bottle.svg' }
+const FIGMA_PICTURES: Record<string, string> = { Wallet: './item-wallet.svg', Bag: './item-bag.svg', 'Water bottle': './item-bottle.svg' }
 
 // Same flat style as the three Figma pictures, for the categories that have none there.
 const OTHER_PICTURES: Record<string, ReactNode> = {

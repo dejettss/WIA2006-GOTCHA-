@@ -52,7 +52,7 @@ export function Shell() {
         <div className="mt-auto hidden gap-3 pt-8 lg:grid">
           <p className="text-[19px] leading-snug font-bold">A little help.<br />A happy reunion.</p>
           <p className="text-[11px] text-gold">UM community • Kuala Lumpur</p>
-          <img src="/um-logo.png" alt="Universiti Malaya" className="w-full rounded-lg bg-white p-2" />
+          <img src="./um-logo.png" alt="Universiti Malaya" className="w-full rounded-lg bg-white p-2" />
         </div>
       </aside>
       <main className="min-w-0 px-4 py-6 sm:p-8">

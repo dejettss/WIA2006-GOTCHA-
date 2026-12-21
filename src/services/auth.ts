@@ -43,8 +43,8 @@ export async function logIn(email: string, password: string, remember: boolean) 
 
 /** One-click accounts for showing the prototype. They exist only in the sample data. */
 export const DEMO_ACCOUNTS = [
-  { email: 'aina@siswa.um.edu.my', label: 'Aina, lost a wallet' },
-  { email: 'farah@siswa.um.edu.my', label: 'Farah, found a wallet' },
+  { email: 'sutrisno@siswa.um.edu.my', label: 'Sutrisno, lost a wallet' },
+  { email: 'suparto@siswa.um.edu.my', label: 'Suparto, found a wallet' },
   { email: 'office@um.edu.my', label: 'FCSIT office staff' },
 ]
 export const demoLogIn = (email: string) => logIn(email, DEMO_PASSWORD, false)

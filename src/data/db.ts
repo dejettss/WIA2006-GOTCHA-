@@ -7,7 +7,7 @@ import { buildSeed } from './seed'
  */
 export type Db = { [T in keyof Tables]: Tables[T][] }
 
-const KEY = 'gotcha-db-v1'
+const KEY = 'gotcha-db-v2'
 let db: Db
 let version = 0
 const listeners = new Set<() => void>()

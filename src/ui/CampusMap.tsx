@@ -14,7 +14,7 @@ export function CampusMap({ pins, selected, onSelect, children }: { pins: Pin[];
     <figure className="rounded-xl bg-white p-2">
       <p className="px-2.5 pt-2 text-xs font-semibold text-navy">UM CAMPUS • OVERVIEW</p>
       <div className="relative">
-        <img src="/campus-map.jpg" alt="Map of the Universiti Malaya campus" width={850} height={606} className="h-auto w-full" />
+        <img src="./campus-map.jpg" alt="Map of the Universiti Malaya campus" width={850} height={606} className="h-auto w-full" />
         {pins.filter((p) => MAP_POSITION[p.location_id]).map((p) => {
           const { x, y } = MAP_POSITION[p.location_id]
           const active = p.location_id === selected

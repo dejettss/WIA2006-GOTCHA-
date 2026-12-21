@@ -3,7 +3,14 @@
 Lost and found web app for Universiti Malaya. Prototype for WIA2006 Systems Analysis and Design, OCC 10, group weshowspeed.
 Student project concept, not an official UM service.
 
-## Run it
+## Open it online
+
+https://dejettss.github.io/WIA2006-GOTCHA-/
+
+Every push to `main` is tested, built and published by `.github/workflows/deploy.yml`.
+This needs **Settings > Pages > Source: GitHub Actions**. The data stays in your own browser, so you only see your own changes.
+
+## Run it on your computer
 
 You need Node.js 22 or newer.
 
@@ -22,8 +29,8 @@ Open http://localhost:5173 and use **Try the demo** on the login page. The sampl
 
 ## Demo in two tabs
 
-1. Tab 1: log in as Aina and report a lost item.
-2. Tab 2: log in as Farah and report the same item as found. Aina gets a match.
+1. Tab 1: log in as Sutrisno and report a lost item.
+2. Tab 2: log in as Suparto and report the same item as found. Sutrisno gets a match.
 3. Tab 1: open the match, then claim the item with a hidden detail.
 4. Tab 2: sign out and log in as FCSIT office staff. Record the item as received, then approve the claim.
 5. Tab 1: open the collection details and confirm the return.

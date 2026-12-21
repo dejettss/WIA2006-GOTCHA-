@@ -29,9 +29,9 @@ beforeEach(async () => {
 })
 
 async function lostAndFound() {
-  await as('daniel')
+  await as('bambang')
   const lost = await createReport({ ...phone, report_type: 'LOST', item_name: 'Black phone', description: 'Black phone with a green case', incident_at: hoursAgo(20), secret: 'Photo of a cat on the lock screen' })
-  await as('farah')
+  await as('suparto')
   const found = await createReport({ ...phone, report_type: 'FOUND', item_name: 'Black phone', description: 'Phone with green case', incident_at: hoursAgo(5), secret: 'With me' })
   return { lost: lost.report_id, found: found.report_id, matches: found.matches }
 }
@@ -41,7 +41,7 @@ test('full journey: report, match, claim, review, collect, return', async () => 
   const { lost, found, matches } = await lostAndFound()
   expect(matches).toBe(1)
 
-  await as('daniel')
+  await as('bambang')
   expect((await listNotifications())[0].title).toBe('Strong match for your black phone')
   expect((await listMatches())[0].matches[0].found.report_id).toBe(found)
   const claim = await submitClaim(proof(found))
@@ -54,7 +54,7 @@ test('full journey: report, match, claim, review, collect, return', async () => 
   await reviewClaim(claim, 'APPROVED', 'Checked the lock screen')
   await markHandedOver(claim)
 
-  await as('daniel')
+  await as('bambang')
   const mine = await getClaim(claim)
   expect(mine.collection?.code).toMatch(/^GOTCHA-\d{4}$/)
   expect(JSON.stringify(mine)).not.toContain('Checked the lock screen')
@@ -66,12 +66,12 @@ test('full journey: report, match, claim, review, collect, return', async () => 
 
 test('more proof goes back to review, and a rejected claim opens both reports again', async () => {
   const { lost, found } = await lostAndFound()
-  await as('daniel')
+  await as('bambang')
   const claim = await submitClaim(proof(found))
   await expect(submitClaim(proof(found))).rejects.toThrow('already have')
   await as('office')
   await reviewClaim(claim, 'MORE_PROOF', '')
-  await as('daniel')
+  await as('bambang')
   await addProof(claim, 'The case has a scratch', [])
   expect((await getClaim(claim)).claim_status).toBe('UNDER_REVIEW')
   await as('office')
@@ -81,9 +81,9 @@ test('more proof goes back to review, and a rejected claim opens both reports ag
 
 test('approving one claim rejects the others', async () => {
   const { found } = await lostAndFound()
-  await as('hafiz')
+  await as('hadi')
   const wrong = await submitClaim({ ...proof(found), hidden_detail: 'It is mine' })
-  await as('daniel')
+  await as('bambang')
   const right = await submitClaim(proof(found))
   await as('office')
   await recordCustody(found, 1, 'Cabinet')
@@ -99,21 +99,21 @@ test('private data stays private and the access rules hold', async () => {
   await expect(getDashboard()).rejects.toThrow('staff')
   await expect(listHeldItems()).rejects.toThrow('staff')
   await expect(register('X', 'x@gmail.com', 'longenough')).rejects.toThrow('university email')
-  await as('daniel')
+  await as('bambang')
   const claim = await submitClaim(proof(found))
-  await as('hafiz')
+  await as('hadi')
   await expect(getClaim(claim)).rejects.toThrow('someone else')
 })
 
 test('a chat about an item is opened once, and flags reach staff', async () => {
   const { found } = await lostAndFound()
-  await as('daniel')
+  await as('bambang')
   const chat = await openConversation(found)
   expect(await openConversation(found)).toBe(chat)
   await sendMessage(chat, 'Hello')
   await flagListing(found, 'Looks fake')
-  await as('farah')
-  expect((await listConversations())[0]).toMatchObject({ conversation_id: chat, other: 'Daniel', unread: 1 })
+  await as('suparto')
+  expect((await listConversations())[0]).toMatchObject({ conversation_id: chat, other: 'Bambang', unread: 1 })
   await as('office')
   expect((await getDashboard()).flags).toHaveLength(1)
 })

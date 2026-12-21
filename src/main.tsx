@@ -2,7 +2,7 @@ import '@fontsource-variable/inter/index.css'
 import '@fontsource-variable/plus-jakarta-sans/index.css'
 import './index.css'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createHashRouter, RouterProvider } from 'react-router'
 import { ForgotPassword, Login, Profile, Register } from './pages/Account'
 import { ClaimStatus, Collection, MyReports, SubmitClaim } from './pages/Claims'
 import { Explore } from './pages/Explore'
@@ -14,7 +14,8 @@ import { initDb } from './services/store'
 import { ButtonLink, Empty } from './ui/kit'
 import { Shell } from './ui/Shell'
 
-const router = createBrowserRouter([
+// The part after # never reaches the server, so every page also works on GitHub Pages.
+const router = createHashRouter([
   { path: '/login', element: <Login /> },
   { path: '/register', element: <Register /> },
   { path: '/forgot-password', element: <ForgotPassword /> },
